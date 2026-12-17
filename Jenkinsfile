@@ -1,11 +1,22 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'NodeJS-22'
+    }
+
     stages {
         stage('Checkout') {
             steps {
                 echo 'Checking out SmartStore-Ads'
                 checkout scm
+            }
+        }
+
+        stage('Verify Environment') {
+            steps {
+                sh 'node --version'
+                sh 'npm --version'
             }
         }
 
@@ -36,7 +47,7 @@ pipeline {
 
     post {
         success {
-            echo 'SmartStore-Ads CI pipeline completed!'
+            echo 'SmartStore-Ads CI pipeline completed successfully!'
         }
 
         failure {
